@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recsys"
+version = "0.1.0"
+description = "Hybrid recommender system (popularitas, content-based, user-based CF, item-based CF) untuk game Steam"
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependensi dikelola di requirements.txt (folder induk) agar dipakai bersama seluruh project.
+
+[project.scripts]
+recsys = "recsys.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["slow: uji yang memakai dataset asli dan memakan waktu"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["notebooks", "*.ipynb"]  # notebook = catatan eksplorasi, bukan kode paket
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF", "N"]

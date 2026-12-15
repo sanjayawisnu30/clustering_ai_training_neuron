@@ -1,0 +1,6 @@
+# Dibaca Streamlit saat dijalankan dari root project
+[theme]
+primaryColor = "#2a78d6"   # biru yang sama dengan grafik
+
+[browser]
+gatherUsageStats = false

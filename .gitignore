@@ -1,0 +1,22 @@
+*.zip
+# Kredensial: jangan pernah di-commit
+kaggle.json
+
+# Lingkungan Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# Cache alat
+.pytest_cache/
+.ruff_cache/
+
+# Data mentah dan hasil ekspor (besar, bisa dibuat ulang)
+recommender-system/dataset/
+recommender-system/artifacts/
+clustering-epl/dataset/
+clustering-epl/artifacts/
+bitcoin-lstm/dataset/
+bitcoin-lstm/artifacts/

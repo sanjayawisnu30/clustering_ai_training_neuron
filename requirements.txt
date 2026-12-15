@@ -1,0 +1,33 @@
+# Versi dikunci agar hasil bisa direproduksi: hasil KMeans/PCA (nomor cluster, tanda komponen)
+# dan perilaku pandas bisa berbeda antar versi. Versi di bawah adalah yang diuji
+# (Python 3.12). Longgarkan hanya bila perlu, lalu jalankan ulang pytest di semua modul.
+
+# --- Inti: data, model, notebook ---
+pandas==3.1.1
+numpy==2.5.4
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+kaggle==2.2.5
+six==1.17.0
+
+# --- Deep learning (NeuralNetwork_Neuron.ipynb: LSTM prediksi Bitcoin) ---
+tensorflow==2.21.0
+optuna==5.0.0  # tuning hyperparameter (modul bitcoin-lstm)
+
+# --- Menjalankan notebook (.ipynb) ---
+ipykernel==7.4.0
+jupyter==1.1.1
+
+# --- Pengembangan: uji dan kualitas kode ---
+pytest==9.2.0
+ruff==0.17.4
+
+# --- Dashboard ---
+streamlit==1.67.0
+altair==6.3.0
+
+# --- Opsional: perintah `btclstm update` (unduh data Bitcoin terbaru) ---
+# yfinance

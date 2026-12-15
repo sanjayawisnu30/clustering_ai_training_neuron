@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eplcluster"
+version = "0.1.0"
+description = "Clustering gaya bermain pemain Premier League (PCA + KMeans), pemain serupa, dan analisis lanjutan"
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependensi dikelola di requirements.txt (folder induk) agar dipakai bersama seluruh project.
+
+[project.scripts]
+eplcluster = "eplcluster.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["slow: uji yang memakai dataset asli dan memakan waktu"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["notebooks", "*.ipynb"]  # notebook = catatan eksplorasi, bukan kode paket
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF", "N"]
